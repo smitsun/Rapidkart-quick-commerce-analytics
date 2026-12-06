@@ -24,7 +24,7 @@ def _load_local_env(path: Path = Path(".env")) -> None:
 
 def main() -> None:
     _load_local_env()
-    parser = argparse.ArgumentParser(description="Run the complete quick-commerce portfolio pipeline.")
+    parser = argparse.ArgumentParser(description="Generate, validate, and analyze synthetic order data.")
     parser.add_argument("--orders", type=int, default=250_000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--inventory-days", type=int, default=365)

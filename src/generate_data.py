@@ -162,8 +162,7 @@ def _make_orders_and_items(
     signup_timestamps = customer_hidden["signup_timestamps"].to_numpy(dtype="datetime64[ns]")
     prime_flags = customers["is_prime"].to_numpy(dtype=float)
 
-    # Allocate the exact order target across the full year with trend, weekend,
-    # festival-season, and random demand effects.
+    # Spread demand across the year, including weekends and festivals.
     order_days = pd.date_range(start.normalize(), end.normalize(), freq="D")
     day_number = np.arange(len(order_days))
     demand_weights = 0.86 + 0.28 * day_number / max(1, len(order_days) - 1)
@@ -205,8 +204,7 @@ def _make_orders_and_items(
             )
             eligible = np.flatnonzero(eligible_mask)
             if len(eligible) < daily_quota:
-                # This fallback protects unusually small custom simulations. It
-                # preserves signup eligibility but relaxes repeat-gap constraints.
+                # Small samples keep signup eligibility and relax the repeat-gap rules.
                 eligible = np.flatnonzero(
                     active_customers & (signup_timestamps <= day.to_datetime64())
                 )

@@ -348,17 +348,15 @@ def run_analysis(data_dir: Path, processed_dir: Path, output_dir: Path) -> dict:
         treatment["contribution_margin_per_session"] - control["contribution_margin_per_session"]
     )
     experiment_decision = "launch the treatment with monitoring" if p_value < 0.05 and margin_per_session_lift > 0 else "do not launch the treatment yet"
-    summary = f"""# Executive Summary
+    summary = f"""# Quick-Commerce Analysis Summary
 
-## Decision context
-
-Management asked where profitability and retention are leaking and whether the checkout treatment should be launched.
+The numbers below come from a simulated quick-commerce business. The questions are where margins and repeat orders are weakest and whether the checkout experiment merits a rollout.
 
 ## Findings
 
 - The dataset contains {len(orders):,} orders from {orders['customer_id'].nunique():,} purchasing customers.
 - Total contribution margin is INR {kpis['contribution_margin']:,.0f}, a {kpis['contribution_margin_rate']:.1%} margin rate.
-- Orders delivered within 35 minutes have a {on_time_rate:.1%} 30-day repeat rate versus {late_rate:.1%} for late orders, a {(on_time_rate-late_rate):.1%} absolute gap.
+- Orders delivered within 35 minutes have a {on_time_rate:.1%} 30-day repeat rate versus {late_rate:.1%} for late orders, a {(on_time_rate - late_rate) * 100:.1f} percentage-point gap.
 - Treatment conversion is {float(treatment['conversion_rate']):.1%} versus {float(control['conversion_rate']):.1%} for control (two-sided p-value {p_value:.3g}).
 - Treatment contribution margin per assigned session is INR {float(treatment['contribution_margin_per_session']):,.2f} versus INR {float(control['contribution_margin_per_session']):,.2f} for control.
 - {weakest_store['zone']}, {weakest_store['city']} has the lowest simulated contribution margin at INR {weakest_store['contribution_margin']:,.0f}.
@@ -368,10 +366,6 @@ Management asked where profitability and retention are leaking and whether the c
 1. Prioritise late-delivery reduction in the weakest service zones and monitor the 30-day repeat rate as the outcome metric.
 2. Based on both statistical significance and contribution per assigned session, **{experiment_decision}**; retain a margin guardrail after rollout.
 3. Review products with high stockout minutes and positive gross profit separately from products with high waste and weak margins.
-
-## Important limitation
-
-This is synthetic portfolio data. The analysis demonstrates a reproducible method and must not be presented as evidence about a real company.
 """
     (output_dir / "executive_summary.md").write_text(summary, encoding="utf-8")
     return kpis
