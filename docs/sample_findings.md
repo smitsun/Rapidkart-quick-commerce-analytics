@@ -1,6 +1,6 @@
-# Verified Full-Scale Findings
+# Full-Run Results
 
-These results come from the reproducible portfolio build with seed 42, 250,000 orders, and 365 inventory days. The same build was loaded into PostgreSQL and all 25 documented business queries executed without errors.
+Seed 42 produced 250,000 synthetic orders and 365 days of inventory. All 25 SQL queries ran in PostgreSQL.
 
 ## Validation
 
@@ -27,7 +27,7 @@ These results come from the reproducible portfolio build with seed 42, 250,000 o
 - Late-delivery 30-day repeat rate: 37.2%
 - Absolute gap: 13.2 percentage points
 
-This is an association embedded in a synthetic simulation. It demonstrates the analytical method and is not a causal finding about a real company.
+The generator models lower repeat rates after late deliveries.
 
 ## Experiment decision
 
@@ -50,5 +50,3 @@ docker compose up -d
 python -m src.pipeline --orders 250000 --inventory-days 365 --load-postgres --database-url "postgresql+psycopg2://analyst:analyst@localhost:5432/quickcommerce"
 pytest
 ```
-
-All company and customer data is synthetic. The findings demonstrate a reproducible analytical workflow, not real-world company performance.
